@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #FAFBF9;
+  --color-bg-rgb: 250 251 249;
+  --color-surface: #FFFFFF;
+  --color-surface-rgb: 255 255 255;
+  --color-sage: #E9F0EA;
+  --color-sage-rgb: 233 240 234;
+  --color-accent: #1E5631;
+  --color-accent-rgb: 30 86 49;
+  --color-accent-dark: #163F24;
+  --color-accent-dark-rgb: 22 63 36;
+  --color-accent-soft: #3D7A52;
+  --color-accent-soft-rgb: 61 122 82;
+  --color-text: #16211A;
+  --color-text-rgb: 22 33 26;
+  --color-muted: #526358;
+  --color-muted-rgb: 82 99 88;
+  --color-border: rgba(22, 33, 26, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background-color: rgba(30, 86, 49, 0.16);
+  color: var(--color-text);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 86, 49, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 86, 49, 0.38);
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-dark hover:shadow-lift disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-surface px-6 py-3 text-sm font-medium text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-sage/60 hover:text-accent disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-ink/10 bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted/60 outline-none transition-all duration-200 focus:border-accent focus:ring-2 focus:ring-accent/15;
+  }
+
+  .admin-card {
+    @apply rounded-2xl border border-ink/[0.07] bg-surface p-6 shadow-soft;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-soft;
+  }
+
+  .section-heading {
+    @apply mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl;
+  }
+}
